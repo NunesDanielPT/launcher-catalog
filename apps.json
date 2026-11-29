@@ -157,6 +157,37 @@
       "uninstallArgs": [
         "/S"
       ]
+    },
+    {
+      "id": "studioclock",
+      "name": "STUDIO",
+      "nameAccent": " CLOCK",
+      "accent": "#ff2a1f",
+      "icon": "icons/studioclock.png",
+      "repo": "NunesDanielPT/StudioCLOCK",
+      "category": {
+        "pt": "Relógio de estúdio para multiview",
+        "en": "Studio clock for multiview"
+      },
+      "tagline": {
+        "pt": "Hora, agenda do evento e VUs da ATEM no multiview, por HDMI ou NDI.",
+        "en": "Time, event schedule and ATEM audio meters on the multiview, over HDMI or NDI."
+      },
+      "description": {
+        "pt": "Relógio com a hora de Portugal e roda de segundos, a agenda do evento (agora e a seguir, com o tempo que falta) e os VUs do master da ATEM (Fairlight ou mixer clássico). Abre sozinho em ecrã inteiro no 2.º ecrã e emite também por NDI, tudo controlado a partir de um painel.",
+        "en": "Portugal time with a seconds ring, the event schedule (now and next, with time remaining) and the ATEM master audio meters (Fairlight or classic mixer). Opens fullscreen on the second screen by itself and also outputs NDI, all controlled from one panel."
+      },
+      "asset": "^StudioClock-Setup-.*\\.exe$",
+      "silentArgs": [
+        "/S"
+      ],
+      "detect": {
+        "displayName": "Studio Clock"
+      },
+      "exe": "StudioClock.exe",
+      "uninstallArgs": [
+        "/S"
+      ]
     }
   ],
   "groups": [
