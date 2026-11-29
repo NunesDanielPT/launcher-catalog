@@ -62,10 +62,14 @@ jobs:
         shell: pwsh
         run: |
           $exe = "app/src-tauri/target/release/showkit.exe"
-          $p = Start-Process $exe -ArgumentList '--diagnose', (Resolve-Path apps.json), "$PWD\diagnose.json" -PassThru
+          $p = Start-Process $exe -ArgumentList '--diagnose', (Resolve-Path apps.json), "$PWD\diagnose.json", '--launch' -PassThru
           $null = $p.Handle
           $p.WaitForExit(120000) | Out-Null
           Get-Content diagnose.json -Raw
+          Start-Sleep 10
+          Write-Host "=== Apps a correr 10 s depois de o ShowKit as abrir:"
+          Get-Process | Where-Object { $_.Path -and ($_.Path -match 'PLAYERSLICE|vthost|MapSim|RenderPRO|StudioClock|craft') } |
+            Select-Object ProcessName, Id, Path | Format-Table -AutoSize | Out-String -Width 300 | Write-Host
 
       - uses: actions/upload-artifact@v4
         if: always()
