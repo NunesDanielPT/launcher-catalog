@@ -124,7 +124,7 @@
     if (s.startsWith('net:') || s.startsWith('nocatalog')) return t('errNet');
     if (s === 'ratelimit') return t('errRate');
     if (s === 'incomplete') return t('errIncomplete');
-    if (s === 'notfound') return t('errNotFound');
+    if (s === 'notfound' || s.startsWith('notfound:')) return t('errNotFound');
     if (s === 'nouninstall') return t('errNoUninstall');
     return t('errGeneric', { e: s });
   }

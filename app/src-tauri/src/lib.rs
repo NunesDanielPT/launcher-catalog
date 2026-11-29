@@ -487,26 +487,61 @@ fn exe_from_icon(icon: &str) -> Option<String> {
 }
 
 fn resolve_exe(spec: &DetectSpec, e: &UninstallEntry) -> Option<String> {
-    let loc = e.location.as_deref().map(|l| l.trim().trim_matches('"')).filter(|l| !l.is_empty());
-    if let (Some(loc), Some(exe)) = (loc, &spec.exe) {
-        let p = Path::new(loc).join(exe);
-        if p.exists() || cfg!(not(windows)) {
-            return Some(p.to_string_lossy().into_owned());
-        }
-    }
+    let clean = |s: &str| s.trim().trim_matches('"').trim().to_string();
+    let is_helper = |p: &Path| {
+        let n = p.file_name().map(|n| n.to_string_lossy().to_lowercase()).unwrap_or_default();
+        n.starts_with("unins") || n.starts_with("uninstall") || n.contains("msiexec") || n.contains("setup") || n.contains("update")
+    };
+
+    // 1) DisplayIcon a apontar diretamente para o exe da app.
     if let Some(from_icon) = e.icon.as_deref().and_then(exe_from_icon) {
-        let lower = from_icon.to_lowercase();
-        // Evita abrir o desinstalador (ou o msiexec) por engano.
-        if !lower.contains("unins") && !lower.contains("uninstall") && !lower.contains("msiexec") && Path::new(&from_icon).exists() {
+        let p = PathBuf::from(&from_icon);
+        if !is_helper(&p) && p.exists() {
             return Some(from_icon);
         }
     }
-    let exe = spec.exe.as_ref()?;
-    spec.exe_search
-        .iter()
-        .map(|d| Path::new(&expand_env(d)).join(exe))
-        .find(|p| p.exists())
-        .map(|p| p.to_string_lossy().into_owned())
+
+    // 2) Pastas candidatas: InstallLocation, pasta do ícone, pasta do desinstalador
+    //    (o electron-builder — MapSim, Studio Clock — não grava InstallLocation) e exeSearch.
+    let mut dirs: Vec<PathBuf> = Vec::new();
+    if let Some(l) = e.location.as_deref().map(clean).filter(|l| !l.is_empty()) {
+        dirs.push(PathBuf::from(l));
+    }
+    if let Some(i) = e.icon.as_deref().map(|i| clean(i.split(',').next().unwrap_or(i))).filter(|i| !i.is_empty()) {
+        if let Some(d) = Path::new(&i).parent() {
+            dirs.push(d.to_path_buf());
+        }
+    }
+    for u in [&e.quiet, &e.uninstall].into_iter().flatten() {
+        let (exe, _) = split_cmdline(u);
+        if !exe.to_lowercase().contains("msiexec") {
+            if let Some(d) = Path::new(&exe).parent() {
+                dirs.push(d.to_path_buf());
+            }
+        }
+    }
+    dirs.extend(spec.exe_search.iter().map(|d| PathBuf::from(expand_env(d))));
+    dirs.retain(|d| !d.as_os_str().is_empty());
+    dirs.dedup();
+
+    // 2a) O exe com o nome do catálogo numa dessas pastas.
+    if let Some(exe) = &spec.exe {
+        if let Some(p) = dirs.iter().map(|d| d.join(exe)).find(|p| p.exists()) {
+            return Some(p.to_string_lossy().into_owned());
+        }
+    }
+    // 2b) Senão, o único .exe da pasta que não é desinstalador/atualizador.
+    for d in &dirs {
+        let Ok(rd) = std::fs::read_dir(d) else { continue };
+        let exes: Vec<PathBuf> = rd
+            .filter_map(|x| x.ok().map(|x| x.path()))
+            .filter(|p| p.extension().map(|x| x.eq_ignore_ascii_case("exe")).unwrap_or(false) && !is_helper(p))
+            .collect();
+        if exes.len() == 1 {
+            return Some(exes[0].to_string_lossy().into_owned());
+        }
+    }
+    None
 }
 
 /// Troca %VARIAVEL% pelo valor da variável de ambiente.
@@ -579,6 +614,47 @@ async fn get_installed(specs: Vec<DetectSpec>) -> Result<HashMap<String, Install
         }
     }
     Ok(map)
+}
+
+/// Todas as specs do catálogo (apps próprias + groups[].apps).
+fn catalog_specs(catalog: &Value) -> Vec<DetectSpec> {
+    let mut list: Vec<Value> = catalog["apps"].as_array().cloned().unwrap_or_default();
+    for g in catalog["groups"].as_array().into_iter().flatten() {
+        list.extend(g["apps"].as_array().cloned().unwrap_or_default());
+    }
+    list.into_iter().filter_map(|v| serde_json::from_value(v).ok()).collect()
+}
+
+fn diagnose(catalog_path: &str, launch: bool) -> Result<Value, String> {
+    let catalog: Value = serde_json::from_str(&std::fs::read_to_string(catalog_path).map_err(|e| e.to_string())?)
+        .map_err(|e| e.to_string())?;
+    let entries = read_uninstall_entries()?;
+    let mut apps = serde_json::Map::new();
+    for spec in catalog_specs(&catalog) {
+        let v = match find_entry(&spec, &entries) {
+            Some(e) => {
+                let exe = resolve_exe(&spec, e);
+                json!({
+                    "registry": { "key": e.key, "name": e.name, "version": e.version, "location": e.location,
+                                  "icon": e.icon, "uninstall": e.uninstall, "quiet": e.quiet },
+                    "exe": exe,
+                    "exe_exists": exe.as_deref().map(|p| Path::new(p).exists()),
+                    "launch": if launch { exe.as_deref().map(|p| json!(launch_exe(p).map(|_| "ok"))) } else { None },
+                })
+            }
+            None => json!(null),
+        };
+        apps.insert(spec.id.clone(), v);
+    }
+    let related: Vec<Value> = entries
+        .iter()
+        .filter(|e| {
+            let n = e.name.to_lowercase();
+            ["videohost", "playerslice", "mapsim", "renderpro", "studio clock", "craft"].iter().any(|k| n.contains(k))
+        })
+        .map(|e| json!({ "key": e.key, "name": e.name, "location": e.location, "icon": e.icon }))
+        .collect();
+    Ok(json!({ "entries_total": entries.len(), "apps": apps, "related_entries": related }))
 }
 
 // ---------------------------------------------------------------- processos
@@ -777,11 +853,27 @@ async fn uninstall_app(
 }
 
 #[tauri::command]
-fn launch_app(app: AppHandle, path: String) -> Result<(), String> {
-    if !Path::new(&path).exists() {
-        return Err("notfound".into());
+fn launch_app(path: String) -> Result<(), String> {
+    launch_exe(&path)
+}
+
+fn launch_exe(path: &str) -> Result<(), String> {
+    let p = Path::new(path);
+    if !p.exists() {
+        return Err(format!("notfound:{path}"));
     }
-    app.opener().open_path(path, None::<&str>).map_err(|e| e.to_string())
+    let mut cmd = Command::new(p);
+    if let Some(dir) = p.parent() {
+        cmd.current_dir(dir);
+    }
+    match cmd.spawn() {
+        Ok(_) => Ok(()),
+        Err(e) if e.raw_os_error() == Some(740) => {
+            let script = format!("Start-Process -FilePath {}", ps_quote(path));
+            ps_command(&script).spawn().map(|_| ()).map_err(|e| format!("ps:{e}"))
+        }
+        Err(e) => Err(format!("launch:{e}")),
+    }
 }
 
 #[tauri::command]
@@ -833,6 +925,15 @@ async fn self_update(app: AppHandle, url: String, file_name: String, size: u64, 
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // Diagnóstico sem janela (usado no teste em Windows do GitHub Actions):
+    //   ShowKit.exe --diagnose <apps.json> <saida.json>
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() >= 4 && args[1] == "--diagnose" {
+        let launch = args.iter().any(|a| a == "--launch");
+        let out = diagnose(&args[2], launch).unwrap_or_else(|e| json!({ "error": e }));
+        let _ = std::fs::write(&args[3], serde_json::to_string_pretty(&out).unwrap_or_default());
+        return;
+    }
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             if let Some(w) = app.get_webview_window("main") {

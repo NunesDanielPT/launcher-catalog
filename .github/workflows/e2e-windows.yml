@@ -1,0 +1,78 @@
+name: Teste em Windows (instalar e detetar apps)
+
+# Instala as apps do catálogo num Windows limpo, como o ShowKit faz, e corre
+# "ShowKit --diagnose" para ver o que o ShowKit encontra no registo e onde acha
+# o executável de cada app. Corre num push para o branch e2e ou à mão.
+
+on:
+  push:
+    branches: [e2e]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri
+
+      - name: Compilar ShowKit
+        run: cargo build --release --manifest-path app/src-tauri/Cargo.toml
+
+      - name: Instalar as apps do catálogo
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $cat = Get-Content apps.json -Raw | ConvertFrom-Json
+          $apps = @($cat.apps) + @($cat.groups | ForEach-Object { $_.apps } | Where-Object { $_.id -in 'artcraft-photocraft','artcraft-gridcraft' })
+          New-Item -ItemType Directory -Force dl | Out-Null
+          foreach ($a in $apps) {
+            Write-Host "=== $($a.id) ($($a.repo))"
+            $assets = gh release view --repo $a.repo --json assets,tagName | ConvertFrom-Json
+            if (-not $assets) { Write-Host "  sem release"; continue }
+            $asset = $assets.assets | Where-Object { $_.name -match $a.asset } | Select-Object -First 1
+            if (-not $asset) { Write-Host "  sem instalador que corresponda a $($a.asset)"; continue }
+            gh release download $assets.tagName --repo $a.repo --pattern $asset.name --dir dl --clobber
+            $file = Join-Path (Resolve-Path dl) $asset.name
+            if ($file.ToLower().EndsWith('.msi')) {
+              $p = Start-Process msiexec.exe -ArgumentList '/i', "`"$file`"", '/qn', '/norestart' -PassThru
+            } else {
+              $p = Start-Process $file -ArgumentList $a.silentArgs -PassThru
+            }
+            $null = $p.Handle
+            if (-not $p.WaitForExit(600000)) { Write-Host "  instalador não terminou em 10 min"; continue }
+            Write-Host "  $($asset.name) -> código $($p.ExitCode)"
+          }
+          # Fechar apps que os instaladores possam ter aberto
+          Start-Sleep 5
+          Get-Process | Where-Object { $_.Path -and ($_.Path -match 'PLAYERSLICE|vthost|MapSim|RenderPRO|StudioClock|craft') } | Stop-Process -Force -ErrorAction SilentlyContinue
+
+      - name: ShowKit --diagnose
+        shell: pwsh
+        run: |
+          $exe = "app/src-tauri/target/release/showkit.exe"
+          $p = Start-Process $exe -ArgumentList '--diagnose', (Resolve-Path apps.json), "$PWD\diagnose.json", '--launch' -PassThru
+          $null = $p.Handle
+          $p.WaitForExit(120000) | Out-Null
+          Get-Content diagnose.json -Raw
+          Start-Sleep 10
+          Write-Host "=== Apps a correr 10 s depois de o ShowKit as abrir:"
+          Get-Process | Where-Object { $_.Path -and ($_.Path -match 'PLAYERSLICE|vthost|MapSim|RenderPRO|StudioClock|craft') } |
+            Select-Object ProcessName, Id, Path | Format-Table -AutoSize | Out-String -Width 300 | Write-Host
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnose
+          path: diagnose.json

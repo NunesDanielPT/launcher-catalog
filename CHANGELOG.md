@@ -1,5 +1,11 @@
 # ShowKit — novidades
 
+## 0.1.7
+
+- Corrigido: "Não encontrei o executável" ao abrir o MapSim e o Studio Clock (o instalador destas apps não diz no registo onde ficaram; agora o ShowKit procura também na pasta do desinstalador)
+- As apps passam a ser abertas diretamente a partir da sua pasta
+- Testado num Windows limpo: VIDEOHOST PLAYER, PLAYERSLICE, MapSim, RenderPRO, Studio Clock, PhotoCraft e GridCraft instalam, são detetados e abrem
+
 ## 0.1.6
 
 - Corrigido: depois de uma atualização o botão ficava em "A instalar…" até se fechar o ShowKit (o instalador reabre a app e o ShowKit esperava por ela)
