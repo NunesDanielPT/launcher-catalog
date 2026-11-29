@@ -581,6 +581,46 @@ async fn get_installed(specs: Vec<DetectSpec>) -> Result<HashMap<String, Install
     Ok(map)
 }
 
+/// Todas as specs do catálogo (apps próprias + groups[].apps).
+fn catalog_specs(catalog: &Value) -> Vec<DetectSpec> {
+    let mut list: Vec<Value> = catalog["apps"].as_array().cloned().unwrap_or_default();
+    for g in catalog["groups"].as_array().into_iter().flatten() {
+        list.extend(g["apps"].as_array().cloned().unwrap_or_default());
+    }
+    list.into_iter().filter_map(|v| serde_json::from_value(v).ok()).collect()
+}
+
+fn diagnose(catalog_path: &str) -> Result<Value, String> {
+    let catalog: Value = serde_json::from_str(&std::fs::read_to_string(catalog_path).map_err(|e| e.to_string())?)
+        .map_err(|e| e.to_string())?;
+    let entries = read_uninstall_entries()?;
+    let mut apps = serde_json::Map::new();
+    for spec in catalog_specs(&catalog) {
+        let v = match find_entry(&spec, &entries) {
+            Some(e) => {
+                let exe = resolve_exe(&spec, e);
+                json!({
+                    "registry": { "key": e.key, "name": e.name, "version": e.version, "location": e.location,
+                                  "icon": e.icon, "uninstall": e.uninstall, "quiet": e.quiet },
+                    "exe": exe,
+                    "exe_exists": exe.as_deref().map(|p| Path::new(p).exists()),
+                })
+            }
+            None => json!(null),
+        };
+        apps.insert(spec.id.clone(), v);
+    }
+    let related: Vec<Value> = entries
+        .iter()
+        .filter(|e| {
+            let n = e.name.to_lowercase();
+            ["videohost", "playerslice", "mapsim", "renderpro", "studio clock", "craft"].iter().any(|k| n.contains(k))
+        })
+        .map(|e| json!({ "key": e.key, "name": e.name, "location": e.location, "icon": e.icon }))
+        .collect();
+    Ok(json!({ "entries_total": entries.len(), "apps": apps, "related_entries": related }))
+}
+
 // ---------------------------------------------------------------- processos
 
 fn ps_quote(s: &str) -> String {
@@ -833,6 +873,14 @@ async fn self_update(app: AppHandle, url: String, file_name: String, size: u64, 
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // Diagnóstico sem janela (usado no teste em Windows do GitHub Actions):
+    //   ShowKit.exe --diagnose <apps.json> <saida.json>
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() >= 4 && args[1] == "--diagnose" {
+        let out = diagnose(&args[2]).unwrap_or_else(|e| json!({ "error": e }));
+        let _ = std::fs::write(&args[3], serde_json::to_string_pretty(&out).unwrap_or_default());
+        return;
+    }
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             if let Some(w) = app.get_webview_window("main") {
