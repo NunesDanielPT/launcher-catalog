@@ -188,6 +188,43 @@
       "uninstallArgs": [
         "/S"
       ]
+    },
+    {
+      "id": "showcaller",
+      "name": "SHOW",
+      "nameAccent": "CALLER",
+      "accent": "#ff3b3b",
+      "icon": "icons/showcaller.png",
+      "repo": "NunesDanielPT/SHOWCALLER",
+      "category": {
+        "pt": "Cues e alinhamento de eventos",
+        "en": "Event cues and rundown"
+      },
+      "tagline": {
+        "pt": "Todos os departamentos sabem o que está no ar e o que vem a seguir.",
+        "en": "Every department knows what is on air and what comes next."
+      },
+      "description": {
+        "pt": "O alinhamento do evento com cues e uma coluna por departamento (câmaras, som, vídeo, luz, palco…). Carregas GO e cada equipa vê no seu ecrã o que está no ar, a próxima cue, o tempo que falta e o atraso, por HDMI, por NDI (uma fonte por departamento) ou no tablet pela rede. GO por OSC, MIDI ou atalho, importação de Excel/CSV e PDF por departamento.",
+        "en": "The event rundown with cues and one column per department (cameras, sound, video, lighting, stage…). Press GO and every team sees on its own screen what is on air, the next cue, the time remaining and the delay, over HDMI, NDI (one source per department) or on a tablet over the network. GO via OSC, MIDI or shortcut, Excel/CSV import and PDF per department."
+      },
+      "asset": "^SHOWCALLER-Setup-.*\\.exe$",
+      "silentArgs": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/CLOSEAPPLICATIONS"
+      ],
+      "detect": {
+        "registryKey": "{8C1F4E2A-6B3D-4A7E-9F21-5D0C3B7A9E44}_is1",
+        "displayName": "SHOWCALLER"
+      },
+      "exe": "ShowCaller.exe",
+      "uninstallArgs": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART"
+      ]
     }
   ],
   "groups": [
