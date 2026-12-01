@@ -262,6 +262,37 @@
         "/SUPPRESSMSGBOXES",
         "/NORESTART"
       ]
+    },
+    {
+      "id": "loopgen",
+      "name": "LOOP",
+      "nameAccent": "GEN",
+      "accent": "#ff2e63",
+      "icon": "icons/loopgen.png",
+      "repo": "NunesDanielPT/loopgen",
+      "category": {
+        "pt": "Fundos em loop para eventos",
+        "en": "Looping backgrounds for events"
+      },
+      "tagline": {
+        "pt": "Escreves o fundo que queres, sai um vídeo em loop perfeito.",
+        "en": "Type the background you want, get a perfectly looping video."
+      },
+      "description": {
+        "pt": "Descreve em português o loop (cores a passar, estrelas, ondas, grelha retro, plasma, neve, confettis, texto…), afina cada camada nos controlos e exporta em MP4 ou WebM, em Full HD, 4K, vertical ou no tamanho exato da tua LED wall.",
+        "en": "Describe the loop in Portuguese (moving colours, stars, waves, retro grid, plasma, snow, confetti, text…), fine-tune each layer and export MP4 or WebM in Full HD, 4K, vertical or the exact size of your LED wall."
+      },
+      "asset": "^LOOPGEN-Setup-.*\\.exe$",
+      "silentArgs": [
+        "/S"
+      ],
+      "detect": {
+        "displayName": "LOOPGEN"
+      },
+      "exe": "LOOPGEN.exe",
+      "uninstallArgs": [
+        "/S"
+      ]
     }
   ],
   "groups": [
