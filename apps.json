@@ -230,7 +230,7 @@
       "id": "ytdownloader",
       "name": "YT",
       "nameAccent": " DOWNLOADER",
-      "accent": "#2ee59d",
+      "accent": "#ff2b2b",
       "icon": "icons/ytdownloader.png",
       "repo": "NunesDanielPT/YTdownloader",
       "category": {
@@ -238,8 +238,8 @@
         "en": "YouTube video and audio downloader"
       },
       "tagline": {
-        "pt": "Vídeos do YouTube na resolução que quiseres, ou só o MP3.",
-        "en": "YouTube videos at the resolution you want, or just the MP3."
+        "pt": "Vídeos do YouTube na resolução que quiseres, ou só o MP3, com pré-visualização.",
+        "en": "YouTube videos at the resolution you want, or just the MP3, with a preview."
       },
       "description": {
         "pt": "Colas o link e vês todas as resoluções disponíveis (até 4K/8K), com codec, FPS e tamanho estimado. Vídeo em MP4 com preferência por H.264 para abrir no Premiere e no Resolve, e conversão opcional de VP9/AV1 para H.264 pela NVIDIA. Áudio em MP3 (até 320 kbps, com capa), M4A original ou WAV 48 kHz para edição.",
