@@ -227,6 +227,43 @@
       ]
     },
     {
+      "id": "ipscout",
+      "name": "IP",
+      "nameAccent": "SCOUT",
+      "accent": "#2fe0c8",
+      "icon": "icons/ipscout.png",
+      "repo": "NunesDanielPT/IPscout",
+      "category": {
+        "pt": "Rede e IPs dos equipamentos",
+        "en": "Device network and IPs"
+      },
+      "tagline": {
+        "pt": "Descobre o IP de qualquer equipamento e liga o PC à rede dele, sem lhe mexer.",
+        "en": "Find any device's IP and join your PC to its network, without touching it."
+      },
+      "description": {
+        "pt": "Encontra câmaras PTZ, mesas de realização, mesas de som e projetores, mesmo noutra rede ou com o IP errado (escuta passiva, ONVIF, mDNS/NDI/Dante, UPnP e modo caça nas redes de fábrica). Com um clique junta um IP livre à placa de trabalho e o PC fala com várias redes ao mesmo tempo. A placa da internet fica protegida, há perfis por evento, PC como ponte entre redes e Restaurar para voltar tudo ao que estava.",
+        "en": "Finds PTZ cameras, video switchers, audio consoles and projectors, even on another network or with the wrong IP (passive listening, ONVIF, mDNS/NDI/Dante, UPnP and hunt mode over factory networks). One click adds a free IP to the work adapter so the PC talks to several networks at once. The internet adapter stays protected, with per-event profiles, PC as a bridge between networks and Restore to put everything back."
+      },
+      "asset": "^IPscout-Setup-.*\\.exe$",
+      "silentArgs": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/CLOSEAPPLICATIONS"
+      ],
+      "detect": {
+        "registryKey": "{3E7B9A51-2C4D-4F8E-A6B1-9D0E5C2F7A13}_is1",
+        "displayName": "IPscout"
+      },
+      "exe": "IPscout.exe",
+      "uninstallArgs": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART"
+      ]
+    },
+    {
       "id": "ytdownloader",
       "name": "YT",
       "nameAccent": " DOWNLOADER",
