@@ -330,6 +330,43 @@
       "uninstallArgs": [
         "/S"
       ]
+    },
+    {
+      "id": "broadsport",
+      "name": "BROAD",
+      "nameAccent": "SPORT",
+      "accent": "#d4ff3a",
+      "icon": "icons/broadsport.png",
+      "repo": "NunesDanielPT/BROADSport",
+      "category": {
+        "pt": "Grafismo de broadcast desportivo",
+        "en": "Sports broadcast graphics"
+      },
+      "tagline": {
+        "pt": "Marcador, estatísticas e grafismos animados por cima do sinal da realização.",
+        "en": "Scorebug, stats and animated graphics on top of the live feed."
+      },
+      "description": {
+        "pt": "Recebe o vídeo por NDI ou DeckLink e envia o grafismo em fill+key ou já composto. Ténis com pontuação completa (tie-break, super tie-break, pares), estatísticas, base de jogadores com pesquisa na ATP e tracking dos jogadores com mapa de calor; padel, futebol e futsal. Grafismos próprios a partir de PSD, com camadas animadas e texto ligado aos dados do jogo.",
+        "en": "Takes video in over NDI or DeckLink and sends graphics out as fill+key or composited. Tennis with full scoring (tie-break, super tie-break, doubles), stats, a player database with ATP lookup and player tracking with heatmaps; padel, football and futsal. Custom graphics from PSD files, with animated layers and text bound to live match data."
+      },
+      "asset": "^BROADSport-Setup-.*\\.exe$",
+      "silentArgs": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/CLOSEAPPLICATIONS"
+      ],
+      "detect": {
+        "registryKey": "{6E2B1C4F-8D7A-4B3E-9C51-B40AD5B0A701}_is1",
+        "displayName": "BROADSport"
+      },
+      "exe": "BROADSport.exe",
+      "uninstallArgs": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART"
+      ]
     }
   ],
   "groups": [
