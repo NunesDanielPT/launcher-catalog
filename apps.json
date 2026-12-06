@@ -413,16 +413,16 @@
       "icon": "icons/keyfill-play.png",
       "repo": "NunesDanielPT/KEYFILL-PLAY",
       "category": {
-        "pt": "Editor de grafismo HTML para TV",
-        "en": "HTML broadcast graphics editor"
+        "pt": "Grafismo HTML para TV: criar e pôr no ar",
+        "en": "HTML broadcast graphics: create and play out"
       },
       "tagline": {
-        "pt": "Desenha e anima lower thirds e grafismos e exporta para CasparCG, SPX, vMix e OBS.",
-        "en": "Design and animate lower thirds and graphics and export to CasparCG, SPX, vMix and OBS."
+        "pt": "Cria e anima grafismos, importa GT Title e PSD, e põe no ar por HDMI, NDI ou Blackmagic DeckLink.",
+        "en": "Create and animate graphics, import GT Title and PSD, and play out over HDMI, NDI or Blackmagic DeckLink."
       },
       "description": {
-        "pt": "Camadas de texto, formas e imagens animadas com keyframes e curvas de easing, numa timeline com marcadores de pausa, outro e código. As camadas com chave passam a campos que o operador muda no playout. Testa com Play / Next / Stop / Update e exporta um único ficheiro HTML, com os campos já definidos para o CasparCG e o SPX Graphics.",
-        "en": "Text, shape and image layers animated with keyframes and easing curves, on a timeline with pause, outro and code markers. Keyed layers become fields the operator changes in playout. Test with Play / Next / Stop / Update and export a single HTML file, with fields already defined for CasparCG and SPX Graphics."
+        "pt": "Modo Criar: camadas de texto, formas e imagens animadas com keyframes, importação de títulos do vMix (GT Title) e de PSD, e exportação para CasparCG, vMix, OBS, SPX Graphics, OGraf e PNG. Modo Operar: alinhamento com preview e programa, TAKE / NEXT / STOP / UPDATE, várias camadas no ar e saídas em ecrã inteiro (fill, key ou fill + key), NDI com alfa e placas Blackmagic DeckLink com key externo ou interno.",
+        "en": "Create mode: text, shape and image layers animated with keyframes, import of vMix titles (GT Title) and PSD files, and export to CasparCG, vMix, OBS, SPX Graphics, OGraf and PNG. Operate mode: rundown with preview and program, TAKE / NEXT / STOP / UPDATE, several layers on air and outputs to fullscreen displays (fill, key or fill + key), NDI with alpha and Blackmagic DeckLink cards with external or internal key."
       },
       "asset": "^KEYFILL-PLAY-Setup-.*\\.exe$",
       "silentArgs": [
