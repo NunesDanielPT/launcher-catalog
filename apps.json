@@ -404,6 +404,43 @@
         "/SUPPRESSMSGBOXES",
         "/NORESTART"
       ]
+    },
+    {
+      "id": "keyfill-play",
+      "name": "KEYFILL",
+      "nameAccent": "PLAY",
+      "accent": "#a066ff",
+      "icon": "icons/keyfill-play.png",
+      "repo": "NunesDanielPT/KEYFILL-PLAY",
+      "category": {
+        "pt": "Editor de grafismo HTML para TV",
+        "en": "HTML broadcast graphics editor"
+      },
+      "tagline": {
+        "pt": "Desenha e anima lower thirds e grafismos e exporta para CasparCG, SPX, vMix e OBS.",
+        "en": "Design and animate lower thirds and graphics and export to CasparCG, SPX, vMix and OBS."
+      },
+      "description": {
+        "pt": "Camadas de texto, formas e imagens animadas com keyframes e curvas de easing, numa timeline com marcadores de pausa, outro e código. As camadas com chave passam a campos que o operador muda no playout. Testa com Play / Next / Stop / Update e exporta um único ficheiro HTML, com os campos já definidos para o CasparCG e o SPX Graphics.",
+        "en": "Text, shape and image layers animated with keyframes and easing curves, on a timeline with pause, outro and code markers. Keyed layers become fields the operator changes in playout. Test with Play / Next / Stop / Update and export a single HTML file, with fields already defined for CasparCG and SPX Graphics."
+      },
+      "asset": "^KEYFILL-PLAY-Setup-.*\\.exe$",
+      "silentArgs": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/CLOSEAPPLICATIONS"
+      ],
+      "detect": {
+        "registryKey": "{778F14D7-0B2B-4330-BE4C-BDAB19E739E4}_is1",
+        "displayName": "KEYFILL PLAY"
+      },
+      "exe": "KeyfillPlay.exe",
+      "uninstallArgs": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART"
+      ]
     }
   ],
   "groups": [
