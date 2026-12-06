@@ -367,6 +367,43 @@
         "/SUPPRESSMSGBOXES",
         "/NORESTART"
       ]
+    },
+    {
+      "id": "audioplayer",
+      "name": "AUDIO",
+      "nameAccent": "PLAYER",
+      "accent": "#3da5f4",
+      "icon": "icons/audioplayer.png",
+      "repo": "NunesDanielPT/AudioPlayer",
+      "category": {
+        "pt": "Player de áudio para técnicos de som",
+        "en": "Audio player for sound engineers"
+      },
+      "tagline": {
+        "pt": "Playlists com trim, volume igual entre faixas e automix, com saída para Dante.",
+        "en": "Playlists with trim, matched levels and automix, with Dante output."
+      },
+      "description": {
+        "pt": "Analisa cada faixa (LUFS EBU R128, pico, BPM) e mostra a média da playlist, com normalização opcional para ficarem todas ao mesmo volume. Trim na forma de onda, automix com crossfade por género ou semelhança, downloads do YouTube direto para a playlist, deteção do Dante (DVS, Dante Via), pré-escuta separada e controlo pelo Companion (OSC/HTTP).",
+        "en": "Analyses every track (EBU R128 LUFS, peak, BPM) and shows the playlist average, with optional normalisation so they all play at the same level. Waveform trim, automix with crossfades by genre or similarity, YouTube downloads straight into the playlist, Dante detection (DVS, Dante Via), a separate preview output and Companion control (OSC/HTTP)."
+      },
+      "asset": "^AUDIOPLAYER-Setup-.*\\.exe$",
+      "silentArgs": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/CLOSEAPPLICATIONS"
+      ],
+      "detect": {
+        "registryKey": "{6E7C2B1A-4F1D-4B8E-9A3C-5D0A7C1E2F01}_is1",
+        "displayName": "AUDIOPLAYER"
+      },
+      "exe": "AudioPlayer.exe",
+      "uninstallArgs": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART"
+      ]
     }
   ],
   "groups": [
