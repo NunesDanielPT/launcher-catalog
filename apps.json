@@ -441,6 +441,43 @@
         "/SUPPRESSMSGBOXES",
         "/NORESTART"
       ]
+    },
+    {
+      "id": "pdfshow",
+      "name": "PDF",
+      "nameAccent": "SHOW",
+      "accent": "#e0452b",
+      "icon": "icons/pdfshow.png",
+      "repo": "NunesDanielPT/PDFSHOW",
+      "category": {
+        "pt": "Apresentações em PDF com vista de orador",
+        "en": "PDF presentations with presenter view"
+      },
+      "tagline": {
+        "pt": "Os PDFs dos clientes com vista de apresentador, como no PowerPoint.",
+        "en": "Clients' PDFs with a presenter view, just like PowerPoint."
+      },
+      "description": {
+        "pt": "No ecrã de saída só o slide em ecrã inteiro; no portátil o slide atual e o seguinte, slide X / Y, notas por página, cronómetro e tempo restante por orador, relógio e miniaturas. Playlist de vários PDFs (um por orador) sem nunca mostrar o ambiente de trabalho, botões de preto e logo, apontadores, OSC e HTTP (Companion), comando no telemóvel, MIDI e saída NDI.",
+        "en": "The output screen shows only the fullscreen slide; the laptop shows the current and next slide, slide X / Y, per-page notes, elapsed and remaining time per speaker, clock and thumbnails. A playlist of several PDFs (one per speaker) that never shows the desktop, black and logo buttons, clickers, OSC and HTTP (Companion), a phone remote, MIDI and NDI output."
+      },
+      "asset": "^PDFSHOW-Setup-.*\\.exe$",
+      "silentArgs": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/CLOSEAPPLICATIONS"
+      ],
+      "detect": {
+        "registryKey": "{4D180EF4-1EA6-4AD4-9A15-EBCD0D6C4ABC}_is1",
+        "displayName": "PDFSHOW"
+      },
+      "exe": "PDFSHOW.exe",
+      "uninstallArgs": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART"
+      ]
     }
   ],
   "groups": [
