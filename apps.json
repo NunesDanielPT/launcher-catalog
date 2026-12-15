@@ -491,12 +491,12 @@
         "en": "Live AI captions"
       },
       "tagline": {
-        "pt": "Em desenvolvimento: legendas ao vivo do que se diz em palco.",
-        "en": "In development: live captions of what is said on stage."
+        "pt": "Versão de teste: compara motores de legendas ao vivo no teu computador.",
+        "en": "Test version: compares live caption engines on your computer."
       },
       "description": {
-        "pt": "Em desenvolvimento, ainda sem versão para instalar. Vai transformar o áudio da mesa de som em legendas em português de Portugal ou inglês, no próprio computador, com saída por HDMI, NDI ou placa Blackmagic.",
-        "en": "In development, with no version to install yet. It will turn audio from the sound desk into captions in European Portuguese or English, on the computer itself, with output over HDMI, NDI or a Blackmagic card."
+        "pt": "Versão de teste, ainda sem legendas no ecrã: mede os erros, o atraso e a memória da GPU de cada motor de transcrição com os teus áudios. Precisa de placa NVIDIA e cerca de 25 GB livres. A app final vai legendar ao vivo em português de Portugal e inglês, com saída por HDMI, NDI, página web ou placa Blackmagic.",
+        "en": "Test version, with no captions on screen yet: it measures the errors, delay and GPU memory of each speech engine with your own audio. Needs an NVIDIA GPU and about 25 GB of free space. The final app will caption live in European Portuguese and English, with output over HDMI, NDI, a web page or a Blackmagic card."
       },
       "asset": "^CAPSHOW-Setup-.*\\.exe$",
       "silentArgs": [
