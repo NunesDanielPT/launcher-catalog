@@ -495,8 +495,8 @@
         "en": "Live captions and translation, as text and as voice."
       },
       "description": {
-        "pt": "Transforma o som da mesa, do Dante ou de uma stream em legendas e traduz ao vivo, tudo no próprio computador. Português e inglês incluídos, mais dez línguas para descarregar, e voz artificial opcional. Sai por NDI com transparência, página web para vMix ou OBS e HDMI com chroma. Mesa de som com volume por saída, escuta e transcrição com hora em TXT, Excel e SRT. Precisa de placa NVIDIA e 20 GB livres para a primeira preparação.",
-        "en": "Turns sound from the desk, Dante or a stream into captions and translates them live, all on the computer itself. Portuguese and English included, ten more languages to download, and an optional artificial voice. Outputs over NDI with transparency, a web page for vMix or OBS, and HDMI on a key colour. Sound desk with a level for each output, listening and a timed transcript in TXT, CSV and SRT. Needs an NVIDIA GPU and 20 GB free for the first setup."
+        "pt": "Transforma o som da mesa, do Dante ou de uma stream em legendas e traduz ao vivo, tudo no próprio computador. Português e inglês incluídos, mais dez línguas para descarregar, e voz artificial opcional. Sai por NDI com transparência, página web para vMix ou OBS, HDMI com chroma e Blackmagic SDI com key e fill. Mesa de som com volume por saída, escuta e transcrição com hora em TXT, Excel e SRT. Precisa de placa NVIDIA e 20 GB livres para a primeira preparação.",
+        "en": "Turns sound from the desk, Dante or a stream into captions and translates them live, all on the computer itself. Portuguese and English included, ten more languages to download, and an optional artificial voice. Outputs over NDI with transparency, a web page for vMix or OBS, HDMI on a key colour, and Blackmagic SDI with key and fill. Sound desk with a level for each output, listening and a timed transcript in TXT, CSV and SRT. Needs an NVIDIA GPU and 20 GB free for the first setup."
       },
       "asset": "^CAPSHOW-Setup-.*\\.exe$",
       "silentArgs": [
