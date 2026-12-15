@@ -483,7 +483,7 @@
       "id": "capshow",
       "name": "CAP",
       "nameAccent": "SHOW",
-      "accent": "#19c48a",
+      "accent": "#ffd84a",
       "icon": "icons/capshow.png",
       "repo": "NunesDanielPT/Capshow",
       "category": {
@@ -491,12 +491,12 @@
         "en": "Live AI captions"
       },
       "tagline": {
-        "pt": "Versão de teste: compara motores de legendas ao vivo no teu computador.",
-        "en": "Test version: compares live caption engines on your computer."
+        "pt": "Legendas e tradução ao vivo do que se diz em palco.",
+        "en": "Live captions and translation of what is said on stage."
       },
       "description": {
-        "pt": "Versão de teste, ainda sem legendas no ecrã: mede os erros, o atraso e a memória da GPU de cada motor de transcrição com os teus áudios. Precisa de placa NVIDIA e cerca de 25 GB livres. A app final vai legendar ao vivo em português de Portugal e inglês, com saída por HDMI, NDI, página web ou placa Blackmagic.",
-        "en": "Test version, with no captions on screen yet: it measures the errors, delay and GPU memory of each speech engine with your own audio. Needs an NVIDIA GPU and about 25 GB of free space. The final app will caption live in European Portuguese and English, with output over HDMI, NDI, a web page or a Blackmagic card."
+        "pt": "Transforma o som da mesa, do Dante ou de uma stream em legendas em português de Portugal ou inglês, com tradução para a outra língua, tudo no próprio computador. Sai por NDI com transparência, página web para vMix ou OBS e HDMI com chroma. Pré-visualização do que está no ar e transcrição com hora, exportada para TXT, Excel e SRT. Precisa de placa NVIDIA e 20 GB livres para a primeira preparação.",
+        "en": "Turns sound from the desk, Dante or a stream into captions in European Portuguese or English, translated into the other language, all on the computer itself. Outputs over NDI with transparency, a web page for vMix or OBS, and HDMI on a key colour. Preview of what is on air and a timed transcript, exported to TXT, CSV and SRT. Needs an NVIDIA GPU and 20 GB free for the first setup."
       },
       "asset": "^CAPSHOW-Setup-.*\\.exe$",
       "silentArgs": [
