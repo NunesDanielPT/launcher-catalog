@@ -478,6 +478,43 @@
         "/SUPPRESSMSGBOXES",
         "/NORESTART"
       ]
+    },
+    {
+      "id": "capshow",
+      "name": "CAP",
+      "nameAccent": "SHOW",
+      "accent": "#19c48a",
+      "icon": "icons/capshow.png",
+      "repo": "NunesDanielPT/Capshow",
+      "category": {
+        "pt": "Legendas ao vivo com IA",
+        "en": "Live AI captions"
+      },
+      "tagline": {
+        "pt": "Em desenvolvimento: legendas ao vivo do que se diz em palco.",
+        "en": "In development: live captions of what is said on stage."
+      },
+      "description": {
+        "pt": "Em desenvolvimento, ainda sem versão para instalar. Vai transformar o áudio da mesa de som em legendas em português de Portugal ou inglês, no próprio computador, com saída por HDMI, NDI ou placa Blackmagic.",
+        "en": "In development, with no version to install yet. It will turn audio from the sound desk into captions in European Portuguese or English, on the computer itself, with output over HDMI, NDI or a Blackmagic card."
+      },
+      "asset": "^CAPSHOW-Setup-.*\\.exe$",
+      "silentArgs": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/CLOSEAPPLICATIONS"
+      ],
+      "detect": {
+        "registryKey": "{D9252315-8FE1-46D9-9A0C-D79C6E751A91}_is1",
+        "displayName": "CAPSHOW"
+      },
+      "exe": "CAPSHOW.exe",
+      "uninstallArgs": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART"
+      ]
     }
   ],
   "groups": [
