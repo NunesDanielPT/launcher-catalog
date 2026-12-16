@@ -515,6 +515,37 @@
         "/SUPPRESSMSGBOXES",
         "/NORESTART"
       ]
+    },
+    {
+      "id": "timer-events",
+      "name": "TIMER",
+      "nameAccent": " EVENTS",
+      "accent": "#2fd071",
+      "icon": "icons/timer-events.png",
+      "repo": "NunesDanielPT/TimerEvents",
+      "category": {
+        "pt": "Timers de palco para eventos",
+        "en": "Stage timers for events"
+      },
+      "tagline": {
+        "pt": "Vários timers ao mesmo tempo, cada um na sua saída, com semáforo e tempo por orador.",
+        "en": "Several timers at once, each on its own output, with a traffic light and time per speaker."
+      },
+      "description": {
+        "pt": "Contagem decrescente, crescente, até uma hora ou relógio, com a cor a mudar conforme o tempo que falta. Um painel divide-se por oradores, cada um com o seu tempo, e mostra a folga ou o atraso. Sai por HDMI, por NDI (também com transparência) e em qualquer browser da rede, com mensagens para o palco. Controla-se no painel, por atalhos, no telemóvel e no Companion, com botões já feitos.",
+        "en": "Countdown, count up, until a time of day or clock, with the colour changing as time runs out. A panel splits between speakers, each with their own time, and shows the spare time or the delay. Outputs to HDMI, NDI (also with transparency) and any browser on the network, with messages to the stage. Controlled from the panel, shortcuts, a phone and Companion, with ready-made buttons."
+      },
+      "asset": "^TIMER-EVENTS-Setup-.*\\.exe$",
+      "silentArgs": [
+        "/S"
+      ],
+      "detect": {
+        "displayName": "TIMER EVENTS"
+      },
+      "exe": "TimerEvents.exe",
+      "uninstallArgs": [
+        "/S"
+      ]
     }
   ],
   "groups": [
