@@ -528,8 +528,8 @@
         "en": "Stage timers for events"
       },
       "tagline": {
-        "pt": "Vários timers ao mesmo tempo, cada um na sua saída, com semáforo e tempo por orador.",
-        "en": "Several timers at once, each on its own output, with a traffic light and time per speaker."
+        "pt": "Vários timers ao mesmo tempo, cada um na sua saída, com cores conforme o tempo que falta e tempo por orador.",
+        "en": "Several timers at once, each on its own output, with colours that follow the time left and time per speaker."
       },
       "description": {
         "pt": "Contagem decrescente, crescente, até uma hora ou relógio, com a cor a mudar conforme o tempo que falta. Um painel divide-se por oradores, cada um com o seu tempo, e mostra a folga ou o atraso. Sai por HDMI, por NDI (também com transparência) e em qualquer browser da rede, com mensagens para o palco. Controla-se no painel, por atalhos, no telemóvel e no Companion, com botões já feitos.",
